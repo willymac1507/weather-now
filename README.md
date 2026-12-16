@@ -163,8 +163,8 @@ Potential areas for further development include:
 
 ## Author
 
-- GitHub – [YOUR GITHUB USERNAME](https://github.com/willymac1507)
-- Frontend Mentor – [YOUR FRONTEND MENTOR PROFILE](https://www.frontendmentor.io/profile/willymac1507)
+- GitHub – [willymac1507](https://github.com/willymac1507)
+- Frontend Mentor – [willymac1507](https://www.frontendmentor.io/profile/willymac1507)
 
 ---
 
