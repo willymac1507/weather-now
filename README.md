@@ -30,7 +30,7 @@ forecasts.
 
 ### Screenshot
 
-![Weather App Screenshot](./screenshot.png)
+![Weather App Screenshot](./screenshots/screenshot.jpg)
 
 ### Links
 
