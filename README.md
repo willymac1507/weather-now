@@ -95,13 +95,13 @@ To run the project locally, you'll need Node.js and npm installed.
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+git clone [https://github.com/willymac1507/weather-now]
 ```
 
 Navigate into the project directory:
 
 ```bash
-cd YOUR-REPOSITORY
+cd weather-now
 ```
 
 Install dependencies:
