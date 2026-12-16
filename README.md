@@ -34,7 +34,7 @@ forecasts.
 
 ### Links
 
-- **Live Site:** [Add your deployed URL]
+- **Live Site:** [https://weather-now-lake-five.vercel.app/]
 - **Frontend Mentor Solution:** [Add your solution URL]
 
 ## The Challenge
