@@ -36,7 +36,6 @@ forecasts.
 
 - **Live Site:** [Add your deployed URL]
 - **Frontend Mentor Solution:** [Add your solution URL]
-- **Repository:** [GitHub repository]
 
 ## The Challenge
 
@@ -75,7 +74,8 @@ Users should be able to:
 
 ### Additional Features
 
-_Add any features you've implemented beyond the original challenge requirements here._
+- Automatic location detection using the browser Geolocation API.
+- Sunrise and sunset information.
 
 ## Built With
 
@@ -148,11 +148,9 @@ There are always opportunities to improve and extend the application.
 
 Potential areas for further development include:
 
-- Automatic location detection using the browser Geolocation API.
 - Saving favourite locations.
 - Comparing weather conditions across multiple locations.
 - Additional weather information such as UV index, visibility and atmospheric pressure.
-- Sunrise and sunset information.
 - Theme customisation based on weather conditions.
 - Progressive Web App (PWA) support.
 
