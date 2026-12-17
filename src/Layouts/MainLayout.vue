@@ -17,7 +17,9 @@ function refreshPage() {
 </script>
 
 <template>
-  <div class="w-screen min-h-screen p-6 lg:px-28 lg:py-12 bg-neutral-900 text-neutral-0">
+  <div
+    class="w-screen h-screen p-4 md:p-6 lg:px-28 lg:py-12 bg-neutral-900 text-neutral-0 overflow-y-auto"
+  >
     <MainNav v-model="metric" />
     <HeaderLayout v-if="!hasError" />
     <Suspense>

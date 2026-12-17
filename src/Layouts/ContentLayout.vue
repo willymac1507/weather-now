@@ -96,11 +96,11 @@ async function selectLocation(location: Location) {
 </script>
 
 <template>
-  <div class="w-full flex flex-row justify-center gap-4 h-14 lg:mb-12 mb-8">
+  <div class="w-full flex flex-col md:flex-row justify-center gap-4 md:h-14 lg:mb-12 mb-8">
     <div
-      class="bg-neutral-700 text-neutral-0 relative rounded-xl basis-lg grow lg:grow-0 px-6 py-4 flex flex-row gap-4 justify-start focus-within:ring-2 focus-within:ring-blue-500/80"
+      class="items-center bg-neutral-700 text-neutral-0 relative rounded-xl md:basis-lg grow lg:max-w-131.5 px-6 py-4 flex flex-row gap-4 justify-start focus-within:ring-2 focus-within:ring-blue-500/80"
     >
-      <img alt="search" src="/images/icon-search.svg" />
+      <img alt="search" class="size-5" src="/images/icon-search.svg" />
       <input
         v-model="searchField"
         class="grow focus:outline-hidden font-medium text-preset-5m"
@@ -128,7 +128,7 @@ async function selectLocation(location: Location) {
       </ul>
     </div>
     <ButtonComponent
-      class="bg-blue-500! hover:bg-blue-700! text-neutral-0 text-preset-5m! rounded-xl"
+      class="bg-blue-500! hover:bg-blue-700! text-neutral-0 text-preset-5m! rounded-xl py-4 justify-center"
       @click="searchLocation"
       >Search
     </ButtonComponent>
@@ -136,9 +136,9 @@ async function selectLocation(location: Location) {
   <!-- Main Content -->
   <div
     v-if="weather"
-    class="w-full lg:max-w-304 flex lg:flex-row gap-8 lg:justify-center max-w-full flex-col justify-start grow"
+    class="w-full lg:max-w-304 flex lg:flex-row gap-8 lg:justify-center max-w-full flex-col justify-start mt-8"
   >
-    <div class="lg:basis-2/3 grow flex flex-col lg:gap-5">
+    <div class="lg:max-w-200 grow flex flex-col lg:gap-8">
       <!-- Hero -->
       <HeroComponent
         :icon-url="getWeatherIcon(current?.weather_code, !isItDayTime) ?? '/icons/no-data.png'"
@@ -151,7 +151,7 @@ async function selectLocation(location: Location) {
 
       <!-- Current Conditions -->
       <div
-        class="grow flex justify-between flex-row flex-wrap lg:flex-nowrap lg:gap-8 gap-4 min-h-29.5 mb-2.5"
+        class="grow flex justify-between flex-row flex-wrap lg:flex-nowrap lg:gap-8 gap-4 min-h-29.5 lg:max-h-29.5 mb-2.5"
       >
         <ConditionsCard>
           <template #heading>Feels Like</template>
@@ -171,37 +171,39 @@ async function selectLocation(location: Location) {
         </ConditionsCard>
       </div>
       <!-- Daily Forecast -->
-      <p class="text-preset-5 mb-5 mt-5 lg:mt-0">Daily forecast</p>
+      <p class="text-preset-5 mb-5 mt-5 lg:mb-0 lg:mt-0">Daily forecast</p>
       <div
         v-if="daily"
-        class="grow flex flex-row md:flex-nowrap flex-wrap justify-between gap-2 lg:gap-4 min-h-41.25 max-w-full"
+        class="grid grid-cols-[repeat(auto-fit,minmax(80px,1fr))] gap-4 min-h-41.25 max-w-full"
       >
-        <div v-for="day in daily" :key="format(day.date, 't')" class="md:grow grow-0">
-          <DailyCard
-            :icon-url="getWeatherIcon(day.weather_code, false) ?? '/icons/no-data.png'"
-            :loading="loading"
+        <!--        <div v-for="day in daily" :key="format(day.date, 't')" class="">-->
+        <DailyCard
+          v-for="day in daily"
+          :key="format(day.date, 't')"
+          :icon-url="getWeatherIcon(day.weather_code, false) ?? '/icons/no-data.png'"
+          :loading="loading"
+        >
+          <template #day>{{ format(day.date, 'iii') }}</template>
+          <template #maxTemp
+            >{{
+              day.temperature_max && typeof day.temperature_max === 'number'
+                ? Math.round(day.temperature_max)
+                : ''
+            }}°</template
           >
-            <template #day>{{ format(day.date, 'iii') }}</template>
-            <template #maxTemp
-              >{{
-                day.temperature_max && typeof day.temperature_max === 'number'
-                  ? Math.round(day.temperature_max)
-                  : ''
-              }}°</template
-            >
-            <template #minTemp
-              >{{
-                day.temperature_min && typeof day.temperature_max === 'number'
-                  ? Math.round(day.temperature_min)
-                  : ''
-              }}°</template
-            >
-          </DailyCard>
-        </div>
+          <template #minTemp
+            >{{
+              day.temperature_min && typeof day.temperature_max === 'number'
+                ? Math.round(day.temperature_min)
+                : ''
+            }}°</template
+          >
+        </DailyCard>
+        <!--        </div>-->
       </div>
     </div>
     <!-- Hourly Forecast -->
-    <div class="">
+    <div class="lg:min-w-96.5">
       <HourlyCard
         :currentDate="currentDateTime"
         :hourly="hourly"

@@ -18,8 +18,8 @@ function changeUnits() {
 </script>
 
 <template>
-  <div class="w-full flex flex-row items-center justify-between">
-    <div class="basis-7/8 text-preset-5">
+  <div class="w-full flex flex-row items-center justify-between h-8.25 md:h-10">
+    <div class="basis-3/4 md:basis-7/8 text-preset-5">
       <img alt="Logo" src="/images/logo.svg" />
     </div>
     <div class="relative">
@@ -29,6 +29,7 @@ function changeUnits() {
         <img
           :class="showDropdown ? 'rotate-180' : ''"
           alt="down arrow"
+          class="w-2.25 md:w-3"
           src="/images/icon-dropdown.svg"
         />
       </ButtonComponent>
